@@ -13,6 +13,9 @@
     *///?}
   },
   "result": {
+    //? if >= 26.4-snapshot-7 {
+    /*"id": "minecraft:ice_ball",
+    *///?} else
     "id": "iceball:iceball",
     "count": 4
   }

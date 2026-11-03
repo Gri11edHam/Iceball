@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.DispenserBlock;
 
 public class IceballItems {
 	
+	//? if <26.4-snapshot-7
 	public static IceballItem ICEBALL_ITEM;
 	public static IceballItem PACKED_ICEBALL_ITEM;
 	public static IceballItem BLUE_ICEBALL_ITEM;
@@ -33,11 +34,13 @@ public class IceballItems {
 	public static IceballItem FLAMING_FIREBALL_ITEM;
 	
 	public static void init(ItemRegistry itemRegistry) {
+		//? if <26.4-snapshot-7 {
 		ICEBALL_ITEM = itemRegistry.register("iceball", new IceballItem.Builder(IceballEntities.ICEBALL_ENTITY)
 						.cooldown(0)
 						.build(),
 				new Item.Properties().stacksTo(16).rarity(Rarity.COMMON)
 		);
+		//?}
 		PACKED_ICEBALL_ITEM = itemRegistry.register("packed_iceball", new IceballItem.Builder(IceballEntities.PACKED_ICEBALL_ENTITY)
 						.cooldown(5)
 						.build(),
@@ -87,6 +90,7 @@ public class IceballItems {
 				new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON).fireResistant()
 		);
 		
+		//? if <26.4-snapshot-7
 		DispenserBlock.registerProjectileBehavior(ICEBALL_ITEM);
 		DispenserBlock.registerProjectileBehavior(PACKED_ICEBALL_ITEM);
 		DispenserBlock.registerProjectileBehavior(BLUE_ICEBALL_ITEM);
@@ -114,7 +118,9 @@ public class IceballItems {
 	}
 	
 	public static void initClient(ItemRegistry itemRegistry) {
+		//? if <26.4-snapshot-7
 		itemRegistry.registerClient(ICEBALL_ITEM, new ItemRegistry.ItemGroupData(CreativeModeTabs.COMBAT).after(Items.SNOWBALL), new ItemRegistry.ItemGroupData(CreativeModeTabs.INGREDIENTS).after(Items.SNOWBALL));
+		//~ if >=26.4-snapshot-7 '(ICEBALL_ITEM)' -> '(Items.ICE_BALL)'
 		itemRegistry.registerClient(PACKED_ICEBALL_ITEM, new ItemRegistry.ItemGroupData(CreativeModeTabs.COMBAT).after(ICEBALL_ITEM), new ItemRegistry.ItemGroupData(CreativeModeTabs.INGREDIENTS).after(ICEBALL_ITEM));
 		itemRegistry.registerClient(BLUE_ICEBALL_ITEM, new ItemRegistry.ItemGroupData(CreativeModeTabs.COMBAT).after(PACKED_ICEBALL_ITEM), new ItemRegistry.ItemGroupData(CreativeModeTabs.INGREDIENTS).after(PACKED_ICEBALL_ITEM));
 		itemRegistry.registerClient(BOOMBALL_ITEM, new ItemRegistry.ItemGroupData(CreativeModeTabs.COMBAT).after(BLUE_ICEBALL_ITEM));

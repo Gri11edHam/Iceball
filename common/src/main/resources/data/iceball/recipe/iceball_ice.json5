@@ -5,7 +5,9 @@
     "WW"
   ],
   "key": {
-    //? if >= 1.21.11 {
+    //? if >=26.4-snapshot-7 {
+    /*"W": "minecraft:ice_ball",
+    *///?} elif >= 1.21.11 {
     "W": "iceball:iceball"
     //?} else {
     /*"W": {

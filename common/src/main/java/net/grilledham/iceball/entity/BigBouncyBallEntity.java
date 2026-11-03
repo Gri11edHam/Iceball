@@ -204,7 +204,8 @@ public class BigBouncyBallEntity extends VehicleEntity implements Leashable, Pla
 			if (this.lerpTicks <= 0) {
 				break updatePositionAndRotation;
 			}
-			this.lerpPositionAndRotationStep(this.lerpTicks, this.getX(), this.getY(), this.getZ(), this.getYRot(), this.getXRot());
+			this.move(MoverType.SELF, this.getDeltaMovement());
+//			this.lerpPositionAndRotationStep(this.lerpTicks, this.getX(), this.getY(), this.getZ(), this.getYRot(), this.getXRot());
 			--this.lerpTicks;
 		}
 		//? if >= 1.21.11 {

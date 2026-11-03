@@ -4,6 +4,7 @@
   "package": "net.grilledham.iceball.mixin",
   "compatibilityLevel": "JAVA_${javaVersion}",
   "mixins": [
+    "DataFixerMixin",
     "LightningRodBlockMixin"
   ],
   "client": [
