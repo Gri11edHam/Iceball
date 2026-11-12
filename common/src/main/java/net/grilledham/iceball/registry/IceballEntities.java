@@ -54,7 +54,7 @@ public class IceballEntities {
 		ICEBALL_ENTITY = entityRegistry.register("iceball", EntityType.Builder.of(new IceballEntity.Builder()
 								.damage((entity, hitResult) -> {
 									float pow = (float)entity.getDeltaMovement().length();
-									return Mth.ceil(Math.clamp(pow * 1.395F, 0.0F, (float)Integer.MAX_VALUE));
+									return Mth.ceil(Math.clamp(pow * 1.3F, 0.0F, (float)Integer.MAX_VALUE));
 								})
 								.build(),
 						MobCategory.MISC)
@@ -66,7 +66,7 @@ public class IceballEntities {
 		PACKED_ICEBALL_ENTITY = entityRegistry.register("packed_iceball", EntityType.Builder.of(new IceballEntity.Builder()
 								.damage((entity, hitResult) -> {
 									float pow = (float)entity.getDeltaMovement().length();
-									return Mth.ceil(Math.clamp(pow * 3.497F, 0.0F, (float)Integer.MAX_VALUE));
+									return Mth.ceil(Math.clamp(pow * 3.5F, 0.0F, (float)Integer.MAX_VALUE));
 								})
 								//? if >=26.4-snapshot-7
 								//.hitSound(SoundEvents.ICE_BALL_BREAK)
@@ -79,7 +79,7 @@ public class IceballEntities {
 		BLUE_ICEBALL_ENTITY = entityRegistry.register("blue_iceball", EntityType.Builder.of(new IceballEntity.Builder()
 								.damage((entity, hitResult) -> {
 									float pow = (float)entity.getDeltaMovement().length();
-									return Mth.ceil(Math.clamp(pow * 6.993F, 0.0F, (float)Integer.MAX_VALUE));
+									return Mth.ceil(Math.clamp(pow * 7.0F, 0.0F, (float)Integer.MAX_VALUE));
 								})
 								//? if >=26.4-snapshot-7
 								//.hitSound(SoundEvents.ICE_BALL_BREAK)
