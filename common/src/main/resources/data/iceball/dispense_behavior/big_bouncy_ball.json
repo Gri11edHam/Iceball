@@ -1,0 +1,8 @@
+[
+  {
+    "type": "iceball:place_big_bouncy_ball"
+  },
+  {
+    "type": "minecraft:drop_item"
+  }
+]

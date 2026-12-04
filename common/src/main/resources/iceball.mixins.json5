@@ -4,6 +4,10 @@
   "package": "net.grilledham.iceball.mixin",
   "compatibilityLevel": "JAVA_${javaVersion}",
   "mixins": [
+    //? if >=26.4-rc-1 {
+    /*"DispenseBehaviorsMixin",
+    "DispenseBehaviorTypesMixin",
+    *///?}
     "DataFixerMixin",
     "LightningRodBlockMixin"
   ],
