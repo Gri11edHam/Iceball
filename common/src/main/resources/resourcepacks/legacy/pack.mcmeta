@@ -1,0 +1,8 @@
+{
+  "pack": {
+    "min_format": 65,
+    "max_format": 999,
+    "pack_format": 65,
+    "description": "Iceball textures from before 26.4"
+  }
+}

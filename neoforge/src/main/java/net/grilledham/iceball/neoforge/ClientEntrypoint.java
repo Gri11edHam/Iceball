@@ -1,10 +1,17 @@
+//~ identifier
 package net.grilledham.iceball.neoforge;
 
 import net.grilledham.iceball.client.IceballClient;
 import net.grilledham.iceball.neoforge.registry.NeoforgeEntityRegistry;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.repository.PackSource;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.event.AddPackFindersEvent;
 //? if < 1.21.11 {
 /*import net.grilledham.iceball.registry.IceballItems;
 import net.minecraft.world.item.component.DyedItemColor;
@@ -22,6 +29,20 @@ public class ClientEntrypoint {
 	@SubscribeEvent
 	public void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
 		NeoforgeEntityRegistry.getInstance().registerLayers(event);
+	}
+	
+	@SubscribeEvent
+	public void setupBuiltInResourcePack(AddPackFindersEvent event) {
+		if (event.getPackType() == PackType.CLIENT_RESOURCES) {
+			event.addPackFinders(
+					Identifier.fromNamespaceAndPath("iceball", "resourcepacks/legacy"),
+					PackType.CLIENT_RESOURCES,
+					Component.literal("Iceball Legacy"),
+					PackSource.BUILT_IN,
+					false,
+					Pack.Position.TOP
+			);
+		}
 	}
 	
 	//? if < 1.21.11 {
