@@ -2,29 +2,38 @@
 
 [![Modrinth](https://img.shields.io/modrinth/dt/UFkHv7EN?logo=modrinth&color=00AF5C)](https://modrinth.com/mod/iceball)
 
-Tired of your snowballs doing absolutely nothing when they hit someone? **Iceball** adds craftable and collectible balls with unique damage and effects.
+Adds snowball variants that actually do stuff.
 
-## Combat Balls
+## Throwable Balls
 
-| Item | Damage | Effect | Crafting |
-|------|--------|--------|----------|
-| **Iceball** | 1 HP | A light projectile with no cooldown | 1 Ice Block |
-| **Packed Iceball** | 5 HP | More powerful than the basic Iceball, but has a short cooldown | 1 Packed Ice Block |
-| **Blue Iceball** | 10 HP | Heavy hitter for serious encounters | 1 Blue Ice Block |
-| **Boomball** | - | Explodes on impact - destroys blocks and entities with ease | 4 TNT and 1 Snowball |
-| **Spikeball** | 30 HP | A rare and powerful item | Drops from **Ominous Vaults** |
+| Name                   | Damage | Effect                            | Crafting                                                           |
+|------------------------|--------|-----------------------------------|--------------------------------------------------------------------|
+| Iceball**              | 2 HP*  | —                                 | 1 Ice Block (Before 26.4)                                          |
+| Packed Iceball         | 5 HP*  | —                                 | 1 Packed Ice Block                                                 |
+| Blue Iceball           | 10 HP* | —                                 | 1 Blue Ice Block                                                   |
+| Boomball               | —      | Explodes on impact                | 4 TNT surrounding a Snowball                                       |
+| Spikeball              | 30 HP  | Bounces back to you               | Drops from **Ominous Vaults**                                      |
+| Lightning Ball         | 1 HP   | —                                 | 4 Copper Ingots surrounding a Redstone Block                       |
+| Charged Lightning Ball | —      | Summons Lightning on impact       | Place in a Chest with a Lightning Rod on top during a thunderstorm |
+| Fireball               | 1 HP   | —                                 | 4 Blaze Powder surrounding a Coal Block                            |
+| Flaming Fireball       | —      | Sets everything around it on fire | Cook a Fireball in a Furnace/Blast Furnace/Campfire                |
+| Bouncy Ball            | 1 HP   | It's bouncy                       | Cook a Slime Ball in a Furnace – Can be dyed                       |
 
-## Lightning Balls
+\* Iceball, Packed Iceball, and Blue Iceball deal damage based on velocity (to match the new vanilla Ice Ball)
 
-- **Lightning Ball** - Deals 1 HP of damage. Charge it by placing it in a chest with a *Lighting Rod* attached. Then wait for a thundstorm.
-- **Charged Lightning Ball** - Summons a lightning bolt wherever it lands.
+\** Iceball is replaced by vanilla Ice Ball in 26.4+
 
-## Bouncy Balls
+## Edible Balls
 
-- **Bouncy Ball** - Bounces off surfaces when thrown; deals 1 HP of damage.
-- **Big Bouncy Ball** - Place it on the ground and ride it. It moves as fast (or faster) than a horse and can jump much higher.
+| Name            | Nutrition | Saturation | Crafting                                     |
+|-----------------|-----------|------------|----------------------------------------------|
+| Meatball        | 5         | 3          | 5 Raw Beef                                   |
+| Cooked Meatball | 10        | 20         | Cook a Meatball in a Furnace/Smoker/Campfire |
 
-## Food Balls
+## Rideable Balls
 
-- **Meatball** - Food item that restores hunger slightly better than beef.
-- **Cooked Meatball** - Fills your saturation bar and half of your hunger bar.
+### Big Bouncy Ball
+
+- A Horse/Boat hybrid mount
+- Crafted by cooking a Slime Block in a Furnace
+- Can be dyed
