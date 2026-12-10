@@ -5,8 +5,10 @@ import net.grilledham.iceball.client.entity.model.BigBouncyBallModel;
 import net.grilledham.iceball.client.entity.renderer.BigBouncyBallRenderer;
 import net.grilledham.iceball.entity.BigBouncyBallEntity;
 import net.grilledham.iceball.entity.IceballEntity;
-//? if >=26.4
-//import net.minecraft.client.core.registries.BuiltInClientRegistries;
+//? if >=26.4 {
+/*import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.core.Registry;
+*///?}
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
@@ -362,12 +364,16 @@ public class IceballEntities {
 	
 	public static ModelLayerLocation BIG_BOUNCY_BALL_MODEL_LAYER;
 	
-	public static void initClient(EntityRegistry entityRegistry) {
+	public static void registerModelLayers(EntityRegistry entityRegistry) {
 		BIG_BOUNCY_BALL_MODEL_LAYER = new ModelLayerLocation(Identifier.fromNamespaceAndPath("iceball", "big_bouncy_ball"), "main");
 		
+		entityRegistry.registerModelLayer(BIG_BOUNCY_BALL_MODEL_LAYER, BigBouncyBallModel::getTexturedModelData);
+	}
+	
+	public static void registerEntityRenderers(/*? if >=26.4 >> ') {'*//*Registry<EntityRendererProvider<?>> registry*/) {
 		//? if <26.4
 		EntityRenderers.register(ICEBALL_ENTITY, ThrownItemRenderer::new);
-		//~if >=26.4 'register(' -> 'register(BuiltInClientRegistries.ENTITY_RENDERER, ' {
+		//~if >=26.4 'register(' -> 'register(registry, ' {
 		EntityRenderers.register(PACKED_ICEBALL_ENTITY, ThrownItemRenderer::new);
 		EntityRenderers.register(BLUE_ICEBALL_ENTITY, ThrownItemRenderer::new);
 		EntityRenderers.register(BOOMBALL_ENTITY, ThrownItemRenderer::new);
@@ -379,7 +385,5 @@ public class IceballEntities {
 		EntityRenderers.register(FIREBALL_ENTITY, ThrownItemRenderer::new);
 		EntityRenderers.register(FLAMING_FIREBALL_ENTITY, ThrownItemRenderer::new);
 		//~}
-		
-		entityRegistry.registerModelLayer(BIG_BOUNCY_BALL_MODEL_LAYER, BigBouncyBallModel::getTexturedModelData);
 	}
 }

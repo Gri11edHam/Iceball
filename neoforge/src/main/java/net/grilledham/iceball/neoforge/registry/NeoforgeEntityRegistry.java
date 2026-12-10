@@ -4,6 +4,10 @@ package net.grilledham.iceball.neoforge.registry;
 
 import net.grilledham.iceball.registry.EntityRegistry;
 import net.grilledham.iceball.registry.IceballEntities;
+//? if >=26.4 {
+/*import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.core.Registry;
+*///?}
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -47,8 +51,12 @@ public class NeoforgeEntityRegistry implements EntityRegistry {
 	}
 	
 	public void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
-		IceballEntities.initClient(this);
+		IceballEntities.registerModelLayers(this);
 		registryMap.keySet().forEach(location -> event.registerLayerDefinition(location, registryMap.get(location)));
+	}
+	
+	public void registerEntityRenderers(/*? if >= 26.4 >> ') {'*//*RegisterEvent event*/) {
+		IceballEntities.registerEntityRenderers(/*? if >=26.4 >> ');'*//*(Registry<EntityRendererProvider<?>>)event.getRegistry()*/);
 	}
 	
 	public void register(RegisterEvent event) {

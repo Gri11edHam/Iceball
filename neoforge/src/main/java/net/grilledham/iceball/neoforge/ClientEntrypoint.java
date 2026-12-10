@@ -12,6 +12,10 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
+//? if >=26.4 {
+/*import net.neoforged.neoforge.registries.RegisterEvent;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+*///?}
 //? if < 1.21.11 {
 /*import net.grilledham.iceball.registry.IceballItems;
 import net.minecraft.world.item.component.DyedItemColor;
@@ -28,8 +32,19 @@ public class ClientEntrypoint {
 	
 	@SubscribeEvent
 	public void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+		//? if <26.4
+		NeoforgeEntityRegistry.getInstance().registerEntityRenderers();
 		NeoforgeEntityRegistry.getInstance().registerLayers(event);
 	}
+	
+	//? if >=26.4 {
+	/*@SubscribeEvent
+	public void registerEntityRenderers(RegisterEvent event) {
+		if(event.getRegistry() == BuiltInClientRegistries.ENTITY_RENDERER) {
+			NeoforgeEntityRegistry.getInstance().registerEntityRenderers(event);
+		}
+	}
+	*///?}
 	
 	@SubscribeEvent
 	public void setupBuiltInResourcePack(AddPackFindersEvent event) {

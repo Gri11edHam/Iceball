@@ -16,6 +16,8 @@ import net.grilledham.iceball.fabric.registry.FabricEntityRegistry;
 import net.grilledham.iceball.fabric.registry.FabricItemRegistry;
 import net.grilledham.iceball.registry.IceballEntities;
 import net.grilledham.iceball.registry.IceballItems;
+//? if >=26.4
+//import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.network.chat.Component;
 //? if < 1.21.11 {
 /*import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
@@ -30,7 +32,8 @@ public class ClientEntrypoint implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		IceballClient.initClient();
-		IceballEntities.initClient(FabricEntityRegistry.getInstance());
+		IceballEntities.registerEntityRenderers(/*? if >=26.4 >> ');'*//*BuiltInClientRegistries.ENTITY_RENDERER*/);
+		IceballEntities.registerModelLayers(FabricEntityRegistry.getInstance());
 		IceballItems.initClient(FabricItemRegistry.getInstance());
 		
 		FabricLoader.getInstance().getModContainer("iceball").ifPresent(container -> {
