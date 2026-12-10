@@ -63,7 +63,7 @@ public class IceballEntity extends ThrowableItemProjectile {
 	
 	@Override
 	protected Item getDefaultItem() {
-		//~ if >=26.4-rc-1 'ICEBALL_ITEM' -> 'PACKED_ICEBALL_ITEM'
+		//~ if >=26.4 'ICEBALL_ITEM' -> 'PACKED_ICEBALL_ITEM'
 		return IceballItems.ICEBALL_ITEM;
 	}
 	

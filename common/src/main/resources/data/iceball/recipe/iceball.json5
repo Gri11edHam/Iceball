@@ -13,7 +13,7 @@
     *///?}
   },
   "result": {
-    //? if >= 26.4-rc-1 {
+    //? if >= 26.4 {
     /*"id": "minecraft:ice_ball",
     *///?} else
     "id": "iceball:iceball",

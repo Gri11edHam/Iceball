@@ -5,7 +5,7 @@ import net.grilledham.iceball.client.entity.model.BigBouncyBallModel;
 import net.grilledham.iceball.client.entity.renderer.BigBouncyBallRenderer;
 import net.grilledham.iceball.entity.BigBouncyBallEntity;
 import net.grilledham.iceball.entity.IceballEntity;
-//? if >=26.4-rc-1
+//? if >=26.4
 //import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.entity.EntityRenderers;
@@ -15,7 +15,7 @@ import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
-//? if >=26.4-rc-1
+//? if >=26.4
 //import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.*;
@@ -36,7 +36,7 @@ import net.minecraft.world.item.ItemStackTemplate;
 
 public class IceballEntities {
 	
-	//? if <26.4-rc-1
+	//? if <26.4
 	public static EntityType<IceballEntity> ICEBALL_ENTITY;
 	public static EntityType<IceballEntity> PACKED_ICEBALL_ENTITY;
 	public static EntityType<IceballEntity> BLUE_ICEBALL_ENTITY;
@@ -50,7 +50,7 @@ public class IceballEntities {
 	public static EntityType<IceballEntity> FLAMING_FIREBALL_ENTITY;
 	
 	public static void init(EntityRegistry entityRegistry) {
-		//? if <26.4-rc-1 {
+		//? if <26.4 {
 		ICEBALL_ENTITY = entityRegistry.register("iceball", EntityType.Builder.of(new IceballEntity.Builder()
 								.damage((entity, hitResult) -> {
 									float pow = (float)entity.getDeltaMovement().length();
@@ -68,7 +68,7 @@ public class IceballEntities {
 									float pow = (float)entity.getDeltaMovement().length();
 									return Mth.ceil(Math.clamp(pow * 3.5F, 0.0F, (float)Integer.MAX_VALUE));
 								})
-								//? if >=26.4-rc-1
+								//? if >=26.4
 								//.hitSound(SoundEvents.ICE_BALL_BREAK)
 								.build(),
 						MobCategory.MISC)
@@ -81,7 +81,7 @@ public class IceballEntities {
 									float pow = (float)entity.getDeltaMovement().length();
 									return Mth.ceil(Math.clamp(pow * 7.0F, 0.0F, (float)Integer.MAX_VALUE));
 								})
-								//? if >=26.4-rc-1
+								//? if >=26.4
 								//.hitSound(SoundEvents.ICE_BALL_BREAK)
 								.build(),
 						MobCategory.MISC)
@@ -365,9 +365,9 @@ public class IceballEntities {
 	public static void initClient(EntityRegistry entityRegistry) {
 		BIG_BOUNCY_BALL_MODEL_LAYER = new ModelLayerLocation(Identifier.fromNamespaceAndPath("iceball", "big_bouncy_ball"), "main");
 		
-		//? if <26.4-rc-1
+		//? if <26.4
 		EntityRenderers.register(ICEBALL_ENTITY, ThrownItemRenderer::new);
-		//~if >=26.4-rc-1 'register(' -> 'register(BuiltInClientRegistries.ENTITY_RENDERER, ' {
+		//~if >=26.4 'register(' -> 'register(BuiltInClientRegistries.ENTITY_RENDERER, ' {
 		EntityRenderers.register(PACKED_ICEBALL_ENTITY, ThrownItemRenderer::new);
 		EntityRenderers.register(BLUE_ICEBALL_ENTITY, ThrownItemRenderer::new);
 		EntityRenderers.register(BOOMBALL_ENTITY, ThrownItemRenderer::new);

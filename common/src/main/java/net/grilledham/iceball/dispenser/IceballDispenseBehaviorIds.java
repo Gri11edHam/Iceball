@@ -1,4 +1,4 @@
-//? if >=26.4-rc-1 {
+//? if >=26.4 {
 /*package net.grilledham.iceball.dispenser;
 
 import net.minecraft.core.dispenser.DispenseBehavior;

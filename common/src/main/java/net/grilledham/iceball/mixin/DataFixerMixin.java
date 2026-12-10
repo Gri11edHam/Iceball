@@ -2,7 +2,7 @@ package net.grilledham.iceball.mixin;
 
 import net.minecraft.util.datafix.DataFixers;
 import org.spongepowered.asm.mixin.Mixin;
-//? if >= 26.4-rc-1 {
+//? if >= 26.4 {
 /*import com.mojang.datafixers.DataFixerBuilder;
 import com.mojang.datafixers.schemas.Schema;
 import com.mojang.logging.LogUtils;
@@ -21,7 +21,7 @@ import java.util.function.BiFunction;
 @Mixin(DataFixers.class)
 public class DataFixerMixin {
 	
-	//? if >=26.4-rc-1 {
+	//? if >=26.4 {
 	/*@Unique
 	private static Schema currentSchema;
 	

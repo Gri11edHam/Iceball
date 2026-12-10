@@ -4,7 +4,7 @@
   "package": "net.grilledham.iceball.mixin",
   "compatibilityLevel": "JAVA_${javaVersion}",
   "mixins": [
-    //? if >=26.4-rc-1 {
+    //? if >=26.4 {
     /*"DispenseBehaviorsMixin",
     "DispenseBehaviorTypesMixin",
     *///?}
