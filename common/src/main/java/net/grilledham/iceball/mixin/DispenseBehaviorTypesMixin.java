@@ -1,5 +1,5 @@
 //? if >=26.4 {
-/*package net.grilledham.iceball.mixin;
+package net.grilledham.iceball.mixin;
 
 import com.mojang.serialization.MapCodec;
 import net.grilledham.iceball.dispenser.PlaceBigBouncyBallDispenseBehavior;
@@ -20,4 +20,4 @@ public interface DispenseBehaviorTypesMixin {
 		Registry.register(registry, "iceball:place_big_bouncy_ball", PlaceBigBouncyBallDispenseBehavior.MAP_CODEC);
 	}
 }
-*///?}
+//?}

@@ -5,9 +5,9 @@
   "compatibilityLevel": "JAVA_${javaVersion}",
   "mixins": [
     //? if >=26.4 {
-    /*"DispenseBehaviorsMixin",
+    "DispenseBehaviorsMixin",
     "DispenseBehaviorTypesMixin",
-    *///?}
+    //?}
     "DataFixerMixin",
     "LightningRodBlockMixin"
   ],

@@ -1,5 +1,5 @@
 //? if >=26.4 {
-/*package net.grilledham.iceball.dispenser;
+package net.grilledham.iceball.dispenser;
 
 import com.mojang.serialization.MapCodec;
 import net.grilledham.iceball.entity.BigBouncyBallEntity;
@@ -43,4 +43,4 @@ public class PlaceBigBouncyBallDispenseBehavior implements DispenseBehavior {
 		return MAP_CODEC;
 	}
 }
-*///?}
+//?}

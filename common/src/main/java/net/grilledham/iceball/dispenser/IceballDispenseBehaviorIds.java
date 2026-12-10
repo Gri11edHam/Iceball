@@ -1,5 +1,5 @@
 //? if >=26.4 {
-/*package net.grilledham.iceball.dispenser;
+package net.grilledham.iceball.dispenser;
 
 import net.minecraft.core.dispenser.DispenseBehavior;
 import net.minecraft.core.registries.Registries;
@@ -16,4 +16,4 @@ public class IceballDispenseBehaviorIds {
 		return ResourceKey.create(Registries.DISPENSE_BEHAVIOR, Identifier.fromNamespaceAndPath("iceball", id));
 	}
 }
-*///?}
+//?}

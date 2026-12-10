@@ -3,7 +3,7 @@ package net.grilledham.iceball.mixin;
 import net.minecraft.util.datafix.DataFixers;
 import org.spongepowered.asm.mixin.Mixin;
 //? if >= 26.4 {
-/*import com.mojang.datafixers.DataFixerBuilder;
+import com.mojang.datafixers.DataFixerBuilder;
 import com.mojang.datafixers.schemas.Schema;
 import com.mojang.logging.LogUtils;
 import net.minecraft.util.datafix.fixes.ItemRenameFix;
@@ -16,13 +16,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.Objects;
 import java.util.function.BiFunction;
-*///?}
+//?}
 
 @Mixin(DataFixers.class)
 public class DataFixerMixin {
 	
 	//? if >=26.4 {
-	/*@Unique
+	@Unique
 	private static Schema currentSchema;
 	
 	@Redirect(method = "addFixers", at = @At(value = "INVOKE", target = "Lcom/mojang/datafixers/DataFixerBuilder;addSchema(ILjava/util/function/BiFunction;)Lcom/mojang/datafixers/schemas/Schema;"))
@@ -43,5 +43,5 @@ public class DataFixerMixin {
 			LogUtils.getLogger().error("Wrong schema version: {}", currentSchema.getVersionKey());
 		}
 	}
-	*///?}
+	//?}
 }

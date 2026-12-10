@@ -6,9 +6,9 @@ import net.grilledham.iceball.client.entity.renderer.BigBouncyBallRenderer;
 import net.grilledham.iceball.entity.BigBouncyBallEntity;
 import net.grilledham.iceball.entity.IceballEntity;
 //? if >=26.4 {
-/*import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.core.Registry;
-*///?}
+//?}
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
@@ -18,7 +18,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 //? if >=26.4
-//import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -39,7 +39,7 @@ import net.minecraft.world.item.ItemStackTemplate;
 public class IceballEntities {
 	
 	//? if <26.4
-	public static EntityType<IceballEntity> ICEBALL_ENTITY;
+	//public static EntityType<IceballEntity> ICEBALL_ENTITY;
 	public static EntityType<IceballEntity> PACKED_ICEBALL_ENTITY;
 	public static EntityType<IceballEntity> BLUE_ICEBALL_ENTITY;
 	public static EntityType<IceballEntity> BOOMBALL_ENTITY;
@@ -53,7 +53,7 @@ public class IceballEntities {
 	
 	public static void init(EntityRegistry entityRegistry) {
 		//? if <26.4 {
-		ICEBALL_ENTITY = entityRegistry.register("iceball", EntityType.Builder.of(new IceballEntity.Builder()
+		/*ICEBALL_ENTITY = entityRegistry.register("iceball", EntityType.Builder.of(new IceballEntity.Builder()
 								.damage((entity, hitResult) -> {
 									float pow = (float)entity.getDeltaMovement().length();
 									return Mth.ceil(Math.clamp(pow * 1.3F, 0.0F, (float)Integer.MAX_VALUE));
@@ -64,14 +64,14 @@ public class IceballEntities {
 				.updateInterval(20)
 				.clientTrackingRange(4)
 		);
-		//?}
+		*///?}
 		PACKED_ICEBALL_ENTITY = entityRegistry.register("packed_iceball", EntityType.Builder.of(new IceballEntity.Builder()
 								.damage((entity, hitResult) -> {
 									float pow = (float)entity.getDeltaMovement().length();
 									return Mth.ceil(Math.clamp(pow * 3.5F, 0.0F, (float)Integer.MAX_VALUE));
 								})
 								//? if >=26.4
-								//.hitSound(SoundEvents.ICE_BALL_BREAK)
+								.hitSound(SoundEvents.ICE_BALL_BREAK)
 								.build(),
 						MobCategory.MISC)
 				.sized(0.25f, 0.25f)
@@ -84,7 +84,7 @@ public class IceballEntities {
 									return Mth.ceil(Math.clamp(pow * 7.0F, 0.0F, (float)Integer.MAX_VALUE));
 								})
 								//? if >=26.4
-								//.hitSound(SoundEvents.ICE_BALL_BREAK)
+								.hitSound(SoundEvents.ICE_BALL_BREAK)
 								.build(),
 						MobCategory.MISC)
 				.sized(0.25f, 0.25f)
@@ -370,20 +370,20 @@ public class IceballEntities {
 		entityRegistry.registerModelLayer(BIG_BOUNCY_BALL_MODEL_LAYER, BigBouncyBallModel::getTexturedModelData);
 	}
 	
-	public static void registerEntityRenderers(/*? if >=26.4 >> ') {'*//*Registry<EntityRendererProvider<?>> registry*/) {
+	public static void registerEntityRenderers(/*? if >=26.4 >> ') {'*/Registry<EntityRendererProvider<?>> registry) {
 		//? if <26.4
-		EntityRenderers.register(ICEBALL_ENTITY, ThrownItemRenderer::new);
+		//EntityRenderers.register(ICEBALL_ENTITY, ThrownItemRenderer::new);
 		//~if >=26.4 'register(' -> 'register(registry, ' {
-		EntityRenderers.register(PACKED_ICEBALL_ENTITY, ThrownItemRenderer::new);
-		EntityRenderers.register(BLUE_ICEBALL_ENTITY, ThrownItemRenderer::new);
-		EntityRenderers.register(BOOMBALL_ENTITY, ThrownItemRenderer::new);
-		EntityRenderers.register(SPIKEBALL_ENTITY, ThrownItemRenderer::new);
-		EntityRenderers.register(BOUNCY_BALL_ENTITY, ThrownItemRenderer::new);
-		EntityRenderers.register(BIG_BOUNCY_BALL_ENTITY, BigBouncyBallRenderer::new);
-		EntityRenderers.register(LIGHTNING_BALL_ENTITY, ThrownItemRenderer::new);
-		EntityRenderers.register(CHARGED_LIGHTNING_BALL_ENTITY, ThrownItemRenderer::new);
-		EntityRenderers.register(FIREBALL_ENTITY, ThrownItemRenderer::new);
-		EntityRenderers.register(FLAMING_FIREBALL_ENTITY, ThrownItemRenderer::new);
+		EntityRenderers.register(registry, PACKED_ICEBALL_ENTITY, ThrownItemRenderer::new);
+		EntityRenderers.register(registry, BLUE_ICEBALL_ENTITY, ThrownItemRenderer::new);
+		EntityRenderers.register(registry, BOOMBALL_ENTITY, ThrownItemRenderer::new);
+		EntityRenderers.register(registry, SPIKEBALL_ENTITY, ThrownItemRenderer::new);
+		EntityRenderers.register(registry, BOUNCY_BALL_ENTITY, ThrownItemRenderer::new);
+		EntityRenderers.register(registry, BIG_BOUNCY_BALL_ENTITY, BigBouncyBallRenderer::new);
+		EntityRenderers.register(registry, LIGHTNING_BALL_ENTITY, ThrownItemRenderer::new);
+		EntityRenderers.register(registry, CHARGED_LIGHTNING_BALL_ENTITY, ThrownItemRenderer::new);
+		EntityRenderers.register(registry, FIREBALL_ENTITY, ThrownItemRenderer::new);
+		EntityRenderers.register(registry, FLAMING_FIREBALL_ENTITY, ThrownItemRenderer::new);
 		//~}
 	}
 }

@@ -1,5 +1,5 @@
 //? if >=26.4 {
-/*package net.grilledham.iceball.mixin;
+package net.grilledham.iceball.mixin;
 
 import net.grilledham.iceball.dispenser.IceballDispenseBehaviorIds;
 import net.grilledham.iceball.dispenser.PlaceBigBouncyBallDispenseBehavior;
@@ -22,4 +22,4 @@ public interface DispenseBehaviorsMixin {
 		context.register(IceballDispenseBehaviorIds.BIG_BOUNCY_BALL, List.of(PlaceBigBouncyBallDispenseBehavior.INSTANCE, DropItemDispenseBehavior.INSTANCE));
 	}
 }
-*///?}
+//?}

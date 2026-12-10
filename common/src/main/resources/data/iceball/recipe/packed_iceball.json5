@@ -7,10 +7,10 @@
   ],
   "key": {
     //? if >= 26.4 {
-    /*"W": "minecraft:ice_ball"
-    *///?} elif >= 1.21.11 {
-    "W": "iceball:iceball"
-    //?} else {
+    "W": "minecraft:ice_ball"
+    //?} elif >= 1.21.11 {
+    /*"W": "iceball:iceball"
+    *///?} else {
     /*"W": {
       "item": "iceball:iceball"
     }
