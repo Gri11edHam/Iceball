@@ -39,6 +39,9 @@ tasks {
         } else {
             exclude("data/iceball/recipe/*_dyed.json")
         }
+        if(stonecutterBuild.eval(stonecutterBuild.current.version, ">= 26.4")) {
+            exclude("data/iceball/recipe/iceball.json", "data/iceball/recipe/iceball.json5")
+        }
     }
 
     jar {

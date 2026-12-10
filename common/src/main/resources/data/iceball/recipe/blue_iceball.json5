@@ -1,19 +1,21 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "W"
+    "WWW",
+    "WWW",
+    "WWW"
   ],
   "key": {
     //? if >= 1.21.11 {
-    "W": "minecraft:blue_ice"
+    "W": "iceball:packed_iceball"
     //?} else {
     /*"W": {
-      "item": "minecraft:blue_ice"
+      "item": "iceball:packed_iceball"
     }
     *///?}
   },
   "result": {
     "id": "iceball:blue_iceball",
-    "count": 4
+    "count": 1
   }
 }
